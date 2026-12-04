@@ -3,6 +3,7 @@ package com.beal.blinx.settings
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -31,6 +32,7 @@ class SettingsRepository(context: Context) {
             prefs[Keys.CHUNK_SIZE] = updated.chunkSizeBytes
             prefs[Keys.FPS] = updated.framesPerSecond
             prefs[Keys.MAX_FILE_SIZE] = updated.maxFileSizeBytes
+            prefs[Keys.SECURE_DISPLAY] = updated.secureDisplay
         }
     }
 
@@ -43,6 +45,7 @@ class SettingsRepository(context: Context) {
             chunkSizeBytes = this[Keys.CHUNK_SIZE] ?: defaults.chunkSizeBytes,
             framesPerSecond = this[Keys.FPS] ?: defaults.framesPerSecond,
             maxFileSizeBytes = this[Keys.MAX_FILE_SIZE] ?: defaults.maxFileSizeBytes,
+            secureDisplay = this[Keys.SECURE_DISPLAY] ?: defaults.secureDisplay,
         ).normalized()
     }
 
@@ -51,5 +54,6 @@ class SettingsRepository(context: Context) {
         val CHUNK_SIZE = intPreferencesKey("chunk_size_bytes")
         val FPS = intPreferencesKey("frames_per_second")
         val MAX_FILE_SIZE = longPreferencesKey("max_file_size_bytes")
+        val SECURE_DISPLAY = booleanPreferencesKey("secure_display")
     }
 }
