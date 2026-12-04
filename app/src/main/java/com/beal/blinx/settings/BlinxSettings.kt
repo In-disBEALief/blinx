@@ -18,6 +18,8 @@ data class BlinxSettings(
     val chunkSizeBytes: Int = 512,
     val framesPerSecond: Int = 5,
     val maxFileSizeBytes: Long = 1L * 1024 * 1024,
+    /** Block screenshots and screen recording of the QR player (FLAG_SECURE). */
+    val secureDisplay: Boolean = true,
 ) {
     /** Clamp values that depend on each other (chunk size must fit the chosen ECC level). */
     fun normalized(): BlinxSettings = copy(

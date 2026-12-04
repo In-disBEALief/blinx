@@ -1,4 +1,4 @@
-"""BLInX command-line tool. Phase 1: make-vectors. Later phases add send/decode."""
+"""BLInX command-line tool: test vectors and a PC-side decoder."""
 from __future__ import annotations
 
 import argparse
@@ -17,7 +17,14 @@ def main() -> None:
     mv = sub.add_parser("make-vectors", help="regenerate the shared protocol test vectors")
     mv.add_argument("--out", type=Path, default=DEFAULT_VECTORS)
     mv.add_argument("--check", action="store_true", help="fail if the file on disk is out of date")
+    dec = sub.add_parser("decode", help="decode BLInX QR frames from images, a video file or a webcam")
+    dec.add_argument("source", help="image file(s)/dir (comma-separated), a video file, or webcam[:N]")
+    dec.add_argument("--out", type=Path, default=Path("received"), help="where to save the result")
     args = parser.parse_args()
+
+    if args.command == "decode":
+        from . import decode
+        raise SystemExit(decode.run(args.source, args.out))
 
     if args.command == "make-vectors":
         text = json.dumps(vectors.build(), indent=2, ensure_ascii=False) + "\n"

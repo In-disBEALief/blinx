@@ -1,8 +1,8 @@
 package com.beal.blinx.ui.settings
 
-import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,18 +16,20 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.beal.blinx.settings.BlinxSettings
 import com.beal.blinx.settings.QrErrorCorrection
 import com.beal.blinx.ui.common.BlinxTopBar
+import com.beal.blinx.ui.common.formatBytes
 import kotlin.math.roundToInt
 
 @Composable
@@ -51,8 +53,6 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel(
 
 @Composable
 private fun SettingsContent(settings: BlinxSettings, update: ((BlinxSettings) -> BlinxSettings) -> Unit) {
-    val context = LocalContext.current
-
     SectionHeader("QR codes")
 
     Text("Error correction", style = MaterialTheme.typography.bodyLarge)
@@ -90,9 +90,27 @@ private fun SettingsContent(settings: BlinxSettings, update: ((BlinxSettings) ->
     ChoiceRow(
         options = BlinxSettings.MAX_FILE_SIZE_OPTIONS,
         selected = settings.maxFileSizeBytes,
-        label = { Formatter.formatShortFileSize(context, it) },
+        label = { formatBytes(it) },
         onSelect = { size -> update { it.copy(maxFileSizeBytes = size) } },
     )
+
+    HorizontalDivider()
+    SectionHeader("Privacy")
+
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text("Block screenshots while sending", style = MaterialTheme.typography.bodyLarge)
+            Text(
+                "Prevents screenshots and screen recordings of the QR codes",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(
+            checked = settings.secureDisplay,
+            onCheckedChange = { secure -> update { it.copy(secureDisplay = secure) } },
+        )
+    }
 }
 
 @Composable
