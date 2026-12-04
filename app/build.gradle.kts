@@ -35,6 +35,13 @@ android {
     }
 }
 
+// Protocol tests verify against the vectors shared with tools/blinx.
+val testVectorsDir: File = rootProject.file("testvectors")
+tasks.withType<Test>().configureEach {
+    inputs.dir(testVectorsDir)
+    systemProperty("blinx.testvectors", testVectorsDir.absolutePath)
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
@@ -48,4 +55,8 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    testImplementation(libs.junit)
+    // Real org.json for JVM tests (android.jar only has stubs).
+    testImplementation(libs.org.json)
 }
