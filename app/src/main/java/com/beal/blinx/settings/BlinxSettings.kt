@@ -1,5 +1,7 @@
 package com.beal.blinx.settings
 
+import com.beal.blinx.protocol.FrameHeader
+
 /**
  * QR error-correction level, with the byte-mode capacity of the largest QR code
  * (version 40) at that level.
@@ -24,8 +26,6 @@ data class BlinxSettings(
     )
 
     companion object {
-        /** Size of the per-frame BLInX header; finalized with the protocol in phase 1. */
-        const val FRAME_HEADER_BYTES = 20
         const val CHUNK_STEP_BYTES = 32
         const val MIN_CHUNK_BYTES = 64
         val FPS_RANGE = 1..15
@@ -33,6 +33,6 @@ data class BlinxSettings(
 
         /** Largest chunk (rounded down to [CHUNK_STEP_BYTES]) that fits in a v40 QR code at [ecc]. */
         fun maxChunkBytes(ecc: QrErrorCorrection): Int =
-            (ecc.maxQrBytes - FRAME_HEADER_BYTES) / CHUNK_STEP_BYTES * CHUNK_STEP_BYTES
+            (ecc.maxQrBytes - FrameHeader.SIZE) / CHUNK_STEP_BYTES * CHUNK_STEP_BYTES
     }
 }
